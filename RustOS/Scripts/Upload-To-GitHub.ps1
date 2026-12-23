@@ -10,6 +10,18 @@ param(
     [string]$Message = 'Update',
     [int]$Release = 0
 )
+
+# Keep the window open and save a log, so errors can be read (the window used to close at once).
+$script:LogFile = Join-Path $env:TEMP 'apolon-upload.log'
+try { Start-Transcript -Path $script:LogFile -Force | Out-Null } catch { }
+trap {
+    Write-Host ''
+    Write-Host ('ERROR: ' + $_.Exception.Message) -ForegroundColor Red
+    Write-Host ('Log file: ' + $script:LogFile)
+    try { Stop-Transcript | Out-Null } catch { }
+    Read-Host 'Press Enter to close'
+    exit 1
+}
 $ErrorActionPreference = 'Stop'
 if ($Repo -notmatch '^[A-Za-z0-9._-]+/[A-Za-z0-9._-]+$') { throw 'Repo must look like owner/name' }
 if (-not (Get-Command git -ErrorAction SilentlyContinue)) { throw 'Git is not installed. Install it: winget install Git.Git' }
@@ -48,6 +60,7 @@ Write-Host "Pushing to $url ..."
 git push -u origin main
 if ($LASTEXITCODE -ne 0) {
     Write-Host 'Push was refused. If the repo already has files (README, license), run once:  git pull origin main --allow-unrelated-histories  and run this script again.' -ForegroundColor Yellow
+    Read-Host 'Press Enter to close'
     exit 1
 }
 Write-Host "Source uploaded: https://github.com/$Repo" -ForegroundColor Green
@@ -55,3 +68,8 @@ Write-Host "Source uploaded: https://github.com/$Repo" -ForegroundColor Green
 if ($Release -gt 0) {
     & (Join-Path $here 'Publish-Release.ps1') -Build $Release -Repo $Repo -Notes $Message
 }
+
+Write-Host ''
+Write-Host 'Done. Log file: ' $script:LogFile
+try { Stop-Transcript | Out-Null } catch { }
+Read-Host 'Press Enter to close'
