@@ -1,0 +1,15 @@
+[package]
+name = "rustos-clean"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+name = "rustos_clean"
+path = "src/lib.rs"
+
+[[bin]]
+name = "rustos_clean"
+path = "src/main.rs"
+
+# Без залежностей: лише std.
+[dependencies]

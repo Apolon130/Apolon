@@ -1,0 +1,10 @@
+[workspace]
+resolver = "2"
+members = ["crates/rust_win_shell", "crates/rustos-init", "crates/rustos-diag-core", "crates/rustos-boost-core", "crates/rustos-boost", "crates/rustos-games", "crates/rustos-diag", "crates/rustos-games-core", "crates/rustos-tweaks", "crates/rustos-center", "crates/rustos-hotkey", "crates/rustos-clean", "crates/rustos-startup", "crates/rustos-pagefile", "crates/rustos-setup", "crates/rustos-advisor", "crates/rustos-update"]
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true
+panic = "abort"

@@ -1,0 +1,14 @@
+﻿{
+    "clock":  {
+                  "enabled":  true,
+                  "pos_x":  20,
+                  "pos_y":  50,
+                  "content":  "%H:%M · %d.%m.%Y"
+              },
+    "notes":  {
+                  "enabled":  true,
+                  "pos_x":  20,
+                  "pos_y":  130,
+                  "content":  "RustOS LTSC · Плоский режим"
+              }
+}

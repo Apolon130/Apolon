@@ -1,0 +1,41 @@
+{
+  "_comment": "Маніфест компонентів RustOS. Версії й хеші треба закріпити (pin) перед збіркою образу. Поля version/sha256 зі значенням PIN_ME ще не заповнені.",
+  "schema": 1,
+  "components": [
+    {
+      "id": "rust_win_shell",
+      "kind": "build",
+      "source": "crates/rust_win_shell",
+      "install": { "dest": "C:\\RustOS\\rust_win_shell.exe" },
+      "rollback": "Revert-To-Explorer-v2.ps1"
+    },
+    {
+      "id": "rustos_init",
+      "kind": "build",
+      "source": "crates/rustos-init",
+      "install": { "dest": "C:\\RustOS\\rustos_init.exe" },
+      "rollback": "створити C:\\RustOS\\NO_SHELL або Revert-To-Explorer-v2.ps1"
+    },
+    {
+      "id": "rustwtm",
+      "kind": "github-release",
+      "repo": "RustWTM/RustWTM",
+      "asset": "^RustWTM-[\\d.]+-x64\\.msi$",
+      "version": "PIN_ME",
+      "sha256": "PIN_ME",
+      "install": { "type": "msi", "args": "/qn /norestart", "post": "wtm task-manager --enable" },
+      "rollback": "wtm task-manager --restore",
+      "offline_cache": "C:\\RustOS\\Apps"
+    },
+    {
+      "id": "rustyfiles",
+      "kind": "github-release",
+      "repo": "gelenmedya/rustyfiles",
+      "asset": "^rustyfiles-win-Portable\\.zip$",
+      "version": "PIN_ME",
+      "sha256": "PIN_ME",
+      "install": { "type": "zip", "dir": "RustyFiles" },
+      "offline_cache": "C:\\RustOS\\Apps"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+[package]
+name = "rustos-center"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "rustos_center"
+path = "src/main.rs"
+
+# Версія eframe та сама, що в оболонці (rust_win_shell).
+[dependencies]
+eframe = "0.32"
+# Радник: рекомендації для майстра налаштування (чиста логіка, без залежностей).
+rustos-advisor = { path = "../rustos-advisor" }
+# Онлайн-оновлення: перевірка версії й адрес (чиста логіка).
+rustos-update = { path = "../rustos-update" }
+# Обкладинки ігор зі Steam: лише декодери JPEG і PNG.
+image = { version = "0.25", default-features = false, features = ["jpeg", "png"] }
+
+[target.'cfg(windows)'.dependencies.windows-sys]
+version = "0.59"
+features = ["Win32_Foundation", "Win32_System_SystemInformation", "Win32_System_Threading"]

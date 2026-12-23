@@ -1,0 +1,3 @@
+# LTSC не містить VC++ Redistributable: статично лінкуємо CRT, щоб exe запускався на чистій системі.
+[target.x86_64-pc-windows-msvc]
+rustflags = ["-C", "target-feature=+crt-static"]

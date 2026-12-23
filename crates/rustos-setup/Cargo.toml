@@ -1,0 +1,13 @@
+[package]
+name = "rustos-setup"
+version = "0.1.0"
+edition = "2021"
+build = "build.rs"
+
+[[bin]]
+name = "RustOS-Setup"
+path = "src/main.rs"
+
+# Версія eframe та сама, що в Центрі.
+[dependencies]
+eframe = "0.32"

@@ -1,0 +1,7 @@
+[package]
+name = "rustos-games-core"
+version = "0.1.0"
+edition = "2021"
+
+# Без залежностей: власні мінімальні парсери VDF (Steam) і JSON (Epic).
+[dependencies]

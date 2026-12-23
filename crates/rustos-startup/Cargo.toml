@@ -1,0 +1,15 @@
+[package]
+name = "rustos-startup"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+name = "rustos_startup"
+path = "src/lib.rs"
+
+[[bin]]
+name = "rustos_startup"
+path = "src/main.rs"
+
+# Без залежностей: лише std; реєстр читаємо й пишемо через reg.exe.
+[dependencies]

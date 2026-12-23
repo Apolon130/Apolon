@@ -1,0 +1,26 @@
+[package]
+name = "rust_win_shell"
+version = "0.9.0"
+edition = "2021"
+
+# УВАГА: версії підібрані за API у src/main.rs (egui 0.32: content_rect, CornerRadius, StrokeKind).
+# Збірку на Windows ще не перевіряли. Якщо cargo скаржиться на версію, скоригуйте її тут.
+[dependencies]
+raw-window-handle = "0.6"
+eframe = "0.32"
+chrono = "0.4"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[dependencies.windows-sys]
+version = "0.59"
+features = [
+    "Win32_Foundation",
+    "Win32_UI_WindowsAndMessaging",
+]
+
+[[bin]]
+name = "rust_win_shell"
+path = "src/main.rs"
+
+# Другий бінарник rust_game_boost: додайте [[bin]] з його шляхом, коли код буде в проєкті.

@@ -1,0 +1,16 @@
+[package]
+name = "rustos-games"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+name = "rustos_games"
+path = "src/lib.rs"
+
+[[bin]]
+name = "rustos_games"
+path = "src/main.rs"
+
+# Без залежностей і без викликів WinAPI: реєстр читається через reg.exe export (Unicode-безпечно).
+[dependencies]
+rustos-games-core = { path = "../rustos-games-core" }

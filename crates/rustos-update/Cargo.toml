@@ -1,0 +1,7 @@
+[package]
+name = "rustos-update"
+version = "0.1.0"
+edition = "2021"
+
+# Без залежностей: чиста логіка онлайн-оновлення (перевірка версії, перевірка адрес і хешів, скрипти для PowerShell).
+[dependencies]

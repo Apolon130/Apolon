@@ -1,0 +1,47 @@
+﻿{
+    "bar_height":  34,
+    "tile_gap":  6,
+    "auto_tile_default":  false,
+    "wallpaper_path":  "C:\\RustOS\\wallpaper.jpg",
+    "custom_games_dir":  "D:\\Games",
+    "accent_rgb":  [
+                       255,
+                       56,
+                       110
+                   ],
+    "panel_rgb":  [
+                      20,
+                      22,
+                      28
+                  ],
+    "show_desktop_clock":  true,
+    "show_desktop_notes":  true,
+    "show_game_hud":  true,
+    "auto_hide_bar_in_boost":  true,
+    "enable_ping_hud":  false,
+    "ping_target_ip":  [
+                           1,
+                           1,
+                           1,
+                           1
+                       ],
+    "update_url":  "",
+    "ignore_tiling_windows":  [
+                                  "steam",
+                                  "riot client",
+                                  "battle.net",
+                                  "epic games",
+                                  "updater",
+                                  "installer"
+                              ],
+    "throttle_apps_on_game_start":  [
+                                        "chrome.exe",
+                                        "msedge.exe",
+                                        "firefox.exe",
+                                        "brave.exe",
+                                        "Discord.exe"
+                                    ],
+    "kill_apps_on_game_start":  [
+
+                                ]
+}
